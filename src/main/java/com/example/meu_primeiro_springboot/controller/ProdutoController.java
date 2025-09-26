@@ -31,13 +31,36 @@ public class ProdutoController {
 	}
 	
 	
-	@GetMapping("/{id}")
-	public ResponseEntity<Produto> buscarProduto(@PathVariable Long id) {
-		return produtoService.buscarPorId(id)
-				.map(ResponseEntity::ok)
-				.orElse(ResponseEntity.notFound().build());
-	}
+//	@GetMapping("/{id}")
+//	public ResponseEntity<Produto> buscarProduto(@PathVariable Long id) {
+//		return produtoService.buscarPorId(id)
+//				.map(ResponseEntity::ok)
+//				.orElse(ResponseEntity.notFound().build());
+//	}
 	
+	
+	// antes retornava um Optional e agora retorna um produto; então nao pode
+	// mais usar o .map()
+//	@GetMapping("/{id}")
+//	public ResponseEntity<?> buscarProduto(@PathVariable Long id) { // ? = porque retorna ReponseEntity de tipos diferentes
+//		try {
+//			Produto produto = produtoService.buscarPorId(id);
+//			return ResponseEntity.ok(produto);
+//			
+//		} catch (RecursoNaoEncontradoException e) {
+//			return ResponseEntity.status(HttpStatus.NOT_FOUND).body(e.getMessage());
+//		}
+//		
+//	}
+//	
+	
+	// agora tem tratamento personalizado das exceptions e ficou assim
+	@GetMapping("/{id}")
+	public ResponseEntity<?> buscarProduto(@PathVariable Long id) { // ? = porque retorna ReponseEntity de tipos diferentes
+		Produto produto = produtoService.buscarPorId(id);
+		return ResponseEntity.ok(produto);
+		
+	}
 	
 	
 	@PostMapping
