@@ -4,12 +4,13 @@ import java.util.Date;
 
 import javax.crypto.SecretKey;
 
+import io.jsonwebtoken.JwtException;
 import io.jsonwebtoken.Jwts;
 
 public class JwtUtil {
 	
 	private static final SecretKey secretKey = Jwts.SIG.HS256.key().build();
-	private static final long EXPIRATION_TIME = 864000000;
+	private static final long EXPIRATION_TIME = 864000000; // 1 dia para expirar
 	
 	
 	 public static String generateToken(String username) {
@@ -33,9 +34,13 @@ public class JwtUtil {
 	 
 	 public static boolean validateToken(String token) {
 		 try {
-			Jwts.parserBuilder
-		} catch ( e) {
-			// TODO: handle exception
+			 Jwts.parser()  // ✅ CORREÇÃO: Use parser() em vez de parserBuilder()
+             .verifyWith(secretKey)  // ✅ CORREÇÃO: Use verifyWith() em vez de setSigningKey()
+             .build()
+             .parseSignedClaims(token);  // ✅ CORREÇÃO: Use parseSignedClaims() em vez de parseClaimsJws()
+			 return true;
+		} catch (JwtException e) {
+			return false;
 		}
 	 }
 	
